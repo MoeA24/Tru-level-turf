@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" fill="#3A3A3A"/>
+  <rect x="0" y="152" width="192" height="8" fill="#8DC63F"/>
+  <!-- Grass silhouette -->
+  <path d="M10,152 Q18,120 26,138 Q30,110 38,130 Q44,105 52,128 Q58,108 66,132 Q72,112 80,135 Q86,115 94,138 Q100,118 108,140 Q114,118 122,136 Q128,112 136,134 Q142,110 150,132 Q156,115 164,138 Q170,120 178,148 L182,152 L8,152 Z" fill="#8DC63F" opacity="0.9"/>
+  <!-- TL letterform -->
+  <text x="96" y="118" font-family="Georgia, serif" font-size="52" font-weight="bold" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" opacity="0.15">TL</text>
+  <!-- LEVEL text -->
+  <text x="96" y="86" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">LEVEL</text>
+  <!-- TRU above -->
+  <text x="96" y="56" font-family="Georgia, serif" font-size="13" fill="#8DC63F" text-anchor="middle" letter-spacing="8">TRU</text>
+  <!-- TURF below -->
+  <text x="96" y="108" font-family="Georgia, serif" font-size="13" fill="#8DC63F" text-anchor="middle" letter-spacing="8">TURF</text>
+</svg>
