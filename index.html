@@ -151,7 +151,7 @@ html, body {
   align-items: center;
   padding: 0 14px;
   border-bottom: 1px solid var(--gray-light);
-  min-height: 52px;
+  min-height: 80px;
 }
 .field-row:last-child { border-bottom: none; }
 
@@ -607,7 +607,7 @@ html, body {
       <div class="field-row">
         <span class="field-label">Material</span>
         <div class="field-input">
-          <select name= "materials" id="material" multiple onchange="updateQuote()">
+          <select name= "materials" id="material" onchange="updateQuote()">
             <option value="Topsoil/Mason Sand Blend">Topsoil/Mason Sand Blend</option>
             <option value="Compost/Mason Sand Blend">Compost/Mason Sand Blend</option>
             <option value="Rich Mix/Mason Sand Blend">Rich Mix/Mason Sand Blend</option>
