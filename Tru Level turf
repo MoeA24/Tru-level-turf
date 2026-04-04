@@ -341,14 +341,9 @@ html, body {
   color: var(--gray);
 }
 .btn-save:active { background: var(--lime-dark); color: var(--white); }
-.btn-reset {
-  background: var(--white);
-  color: var(--gray-mid);
-  border: 1px solid var(--border);
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 1px;
-  flex: 0 0 80px;
+.btn-reset { background:var(--white); color:var(--gray-mid); border:1px solid var(--border); font-family:'DM Mono',monospace; font-size:12px; letter-spacing:1px; flex:0 0 70px; }
+.btn-pdf { background:var(--gray); color:var(--lime); border:1px solid var(--lime); font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px; flex:0 0 70px; }
+.btn-pdf:active { background:var(--lime); color:var(--gray);
 }
 .btn-reset:active { background: var(--gray-light); }
 
@@ -665,6 +660,7 @@ html, body {
 
     <div class="btn-row">
       <button class="btn btn-save" onclick="saveQuote()">Save Quote</button>
+      <button class="btn btn-pdf" onclick="exportPDF()">PDF</button>
       <button class="btn btn-reset" onclick="resetForm()">Reset</button>
     </div>
 
@@ -989,6 +985,140 @@ document.getElementById('installBtn').addEventListener('click', async () => {
   deferredInstall = null;
   document.getElementById('installBanner').classList.remove('visible');
 });
+
+function exportPDF() {
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  script.onload = function() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit:'mm', format:'letter' });
+
+    const name = document.getElementById('customerName').value.trim() || 'Customer';
+    const addr = document.getElementById('customerAddr').value.trim();
+    const sqft = parseFloat(document.getElementById('sqft').value) || 0;
+    const rate = parseFloat(document.getElementById('rate').value) || 0;
+    const matExtra = parseFloat(document.getElementById('material').value) || 0;
+    const delivery = parseFloat(document.getElementById('delivery').value) || 0;
+    const matSel = document.getElementById('material');
+    const matName = matSel.options[matSel.selectedIndex].text;
+    const base = sqft * (rate + matExtra);
+    const addonTotal = Object.values(addons).reduce((a,b)=>a+b,0);
+    const total = base + delivery + addonTotal;
+    const dateStr = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+    // Header bar
+    doc.setFillColor(141, 198, 63);
+    doc.rect(0, 0, 216, 28, 'F');
+
+    // Company name
+    doc.setTextColor(58, 58, 58);
+    doc.setFontSize(28);
+    doc.setFont('helvetica','bold');
+    doc.text('TRU LEVEL TURF', 14, 18);
+
+    // Tagline
+    doc.setFontSize(9);
+    doc.setFont('helvetica','normal');
+    doc.text('Oklahoma City, OK  ·  Lawn Top Dressing', 14, 24);
+
+    // Date top right
+    doc.setFontSize(9);
+    doc.text(dateStr, 202, 18, {align:'right'});
+    doc.text('ESTIMATE', 202, 24, {align:'right'});
+
+    // Dark band
+    doc.setFillColor(58, 58, 58);
+    doc.rect(0, 28, 216, 1, 'F');
+
+    let y = 40;
+
+    // Customer block
+    doc.setTextColor(107, 107, 107);
+    doc.setFontSize(8);
+    doc.setFont('helvetica','bold');
+    doc.text('PREPARED FOR', 14, y);
+    y += 5;
+    doc.setTextColor(58, 58, 58);
+    doc.setFontSize(13);
+    doc.text(name, 14, y);
+    y += 5;
+    if (addr) {
+      doc.setFontSize(9);
+      doc.setFont('helvetica','normal');
+      doc.setTextColor(107,107,107);
+      doc.text(addr, 14, y);
+      y += 5;
+    }
+
+    y += 8;
+
+    // Line items header
+    doc.setFillColor(244, 244, 242);
+    doc.rect(14, y-4, 188, 7, 'F');
+    doc.setTextColor(107,107,107);
+    doc.setFontSize(8);
+    doc.setFont('helvetica','bold');
+    doc.text('DESCRIPTION', 16, y);
+    doc.text('AMOUNT', 196, y, {align:'right'});
+    y += 6;
+
+    // Divider
+    doc.setDrawColor(218,218,212);
+    doc.setLineWidth(0.3);
+    doc.line(14, y, 202, y);
+    y += 6;
+
+    // Line items
+    const lines = [
+      [`Top Dressing — ${sqft.toLocaleString()} sqft @ $${(rate+matExtra).toFixed(2)}/sqft`, fmt(base)],
+      [`Material: ${matName}`, matExtra > 0 ? 'incl. above' : 'Included'],
+      [`Delivery`, fmt(delivery)],
+      ...Object.entries(addons).map(([k,v]) => [addonNames[k], fmt(v)])
+    ];
+
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    lines.forEach(([label, val]) => {
+      doc.setTextColor(58,58,58);
+      doc.text(label, 16, y);
+      doc.setTextColor(111,168,46);
+      doc.text(val, 196, y, {align:'right'});
+      doc.setDrawColor(239,239,239);
+      doc.line(14, y+2, 202, y+2);
+      y += 9;
+    });
+
+    y += 4;
+
+    // Total box
+    doc.setFillColor(58,58,58);
+    doc.rect(14, y, 188, 16, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(11);
+    doc.setFont('helvetica','bold');
+    doc.text('TOTAL ESTIMATE', 20, y+10);
+    doc.setTextColor(141,198,63);
+    doc.setFontSize(18);
+    doc.text(fmt(total), 196, y+11, {align:'right'});
+
+    y += 26;
+
+    // Footer note
+    doc.setTextColor(160,160,160);
+    doc.setFontSize(8);
+    doc.setFont('helvetica','normal');
+    doc.text('Valid for 30 days · Subject to site inspection · Prices do not include tax', 14, y);
+
+    // Bottom accent
+    doc.setFillColor(141,198,63);
+    doc.rect(0, 274, 216, 3, 'F');
+
+    const filename = `TruLevelTurf-${name.replace(/\s+/g,'-')}-${new Date().toISOString().slice(0,10)}.pdf`;
+    doc.save(filename);
+    showToast('PDF saved!');
+  };
+  document.head.appendChild(script);
+}
 
 function dismissInstall() {
   document.getElementById('installBanner').classList.remove('visible');
