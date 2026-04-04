@@ -64,9 +64,9 @@ html, body {
   flex-direction: column;
   line-height: 1;
 }
-.logo-tru  { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px; color:var(--gray-mid); text-transform:uppercase; }
+.logo-tru  { font-family:'DM Mono',monospace; font-size:18px; letter-spacing:4px; color:var(--green); text-transform:uppercase; }
 .logo-lvl  { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--lime); letter-spacing:2px; line-height:0.9; }
-.logo-turf { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px; color:var(--gray-mid); text-transform:uppercase; }
+.logo-turf { font-family:'DM Mono',monospace; font-size:18px; letter-spacing:4px; color:var(--green); text-transform:uppercase; }
 
 .topbar-title {
   flex: 1;
@@ -603,9 +603,10 @@ html, body {
         <span class="field-label">Material</span>
         <div class="field-input">
           <select id="material" onchange="updateQuote()">
-            <option value="0">Sand / Blend</option>
-            <option value="0.02">Premium Compost</option>
-            <option value="0.03">Custom Mix</option>
+            <option value="0">Topsoil/Mason Sand Blend</option>
+            <option value="0.02">Compost/Mason Sand Blend</option>
+            <option value="0.03">Rich Mix/ Mason Sand Blend</option>
+            <option value="0.04">Mason Sand</option>
           </select>
         </div>
       </div>
@@ -620,10 +621,10 @@ html, body {
 
     <div class="sec-label">Add-Ons</div>
     <div class="card">
-      <div class="addon-row" id="addon-aeration" onclick="toggleAddon('aeration',75)">
+      <div class="addon-row" id="addon-aeration" onclick="toggleAddon('aeration',80)">
         <div class="addon-toggle"></div>
         <span class="addon-name">Aeration</span>
-        <span class="addon-amt">+$75</span>
+        <span class="addon-amt">+$80</span>
       </div>
       <div class="addon-row" id="addon-overseeding" onclick="toggleAddon('overseeding',60)">
         <div class="addon-toggle"></div>
@@ -736,7 +737,7 @@ html, body {
 <script>
 // ── STATE ──
 const addons = {};
-const addonDefs = { aeration:75, overseeding:60, leveling:100, fert:45 };
+const addonDefs = { aeration:80, overseeding:60, leveling:100, fert:45 };
 const addonNames = { aeration:'Aeration', overseeding:'Overseeding', leveling:'Lawn Leveling', fert:'Fertilization' };
 let deferredInstall = null;
 
